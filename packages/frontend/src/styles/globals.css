@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 238 100% 4%;
+    --foreground: 220 20% 95%;
+    --card: 240 50% 8%;
+    --card-foreground: 220 20% 95%;
+    --popover: 240 50% 8%;
+    --popover-foreground: 220 20% 95%;
+    --primary: 20 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 30% 15%;
+    --secondary-foreground: 220 20% 95%;
+    --muted: 240 30% 12%;
+    --muted-foreground: 220 15% 55%;
+    --accent: 195 100% 43%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 20% 18%;
+    --input: 240 20% 18%;
+    --ring: 20 100% 60%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-arcade-bg text-foreground font-body;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(255, 107, 53, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(0, 217, 255, 0.04) 0%, transparent 50%);
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-body font-bold;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-arcade-navy;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-arcade-orange rounded-full;
+  }
+
+  ::selection {
+    background: rgba(255, 107, 53, 0.3);
+    color: white;
+  }
+}
+
+@layer components {
+  /* Neon glow effects */
+  .neon-orange {
+    text-shadow: 0 0 10px #FF6B35, 0 0 20px #FF6B35, 0 0 40px #FF6B35;
+  }
+
+  .neon-cyan {
+    text-shadow: 0 0 10px #00D9FF, 0 0 20px #00D9FF, 0 0 40px #00D9FF;
+  }
+
+  .neon-border-orange {
+    box-shadow: 0 0 8px #FF6B35, inset 0 0 8px rgba(255, 107, 53, 0.1);
+  }
+
+  .neon-border-cyan {
+    box-shadow: 0 0 8px #00D9FF, inset 0 0 8px rgba(0, 217, 255, 0.1);
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: rgba(18, 18, 42, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 107, 53, 0.15);
+  }
+
+  .glass-cyan {
+    background: rgba(18, 18, 42, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 217, 255, 0.15);
+  }
+
+  /* Scanline effect */
+  .scanlines {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* Gradient border */
+  .gradient-border {
+    position: relative;
+    border-radius: 0.5rem;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #FF6B35, #00D9FF, #FF6B35);
+    background-size: 300%;
+    animation: gradient-x 4s ease infinite;
+    z-index: -1;
+  }
+
+  /* LED button glow */
+  .btn-led {
+    @apply relative overflow-hidden;
+    animation: led-pulse 2s ease-in-out infinite;
+  }
+
+  /* Product card 3D tilt */
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+  }
+
+  .card-3d:hover {
+    transform: perspective(1000px) rotateX(2deg) rotateY(5deg) translateZ(10px);
+  }
+
+  /* Price font */
+  .price {
+    @apply font-mono font-bold text-arcade-cyan;
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+  }
+
+  /* Retro badge */
+  .retro-badge {
+    @apply font-display text-xs px-2 py-1 rounded;
+    letter-spacing: 0.1em;
+  }
+}
+
+@layer utilities {
+  .text-gradient-orange {
+    background: linear-gradient(135deg, #FF6B35, #FF9A6C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #00D9FF, #0099FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-arcade {
+    background: linear-gradient(135deg, #0D0D1A 0%, #1A1A2E 50%, #0D0D1A 100%);
+  }
+
+  .bg-gradient-card {
+    background: linear-gradient(135deg, #12122A 0%, #1A1A3E 100%);
+  }
+}
